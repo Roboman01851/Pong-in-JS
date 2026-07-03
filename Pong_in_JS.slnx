@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Pong_in_JS/Pong_in_JS.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
