@@ -1,34 +1,23 @@
 'use strict';
-const eventPaddle1 = document.querySelector("paddle1");
-
-function handleEvent(event) {
-
-}
 
 
+const keys = {};
+
+const paddle1 = document.getElementById('paddle1');
+const paddle2 = document.getElementById('paddle2');
+
+document.addEventListener(`keydown`, function (event) { keys[event.key] = true; });
+document.addEventListener(`keyup`, function (event) { keys[event.key] = false; });
+
+let paddle1_Y = 0
+let paddle1YOff = 0;
 function drawPaddle1() {
     const paddle1 = document.getElementById("paddle1");
     const ctx = paddle1.getContext("2d");
 
     ctx.fillStyle = "white";
-    ctx.fillRect(0, 0, paddle1.width, paddle1.height);
+    ctx.fillRect(0, 0, paddle1.width, paddle1YOff);
 
-    
-
-    let start;
-    function stepPaddle1(timestamp, object) {
-        if (start === undefined) {
-            start = timestamp;
-        }
-
-        const elapsed = timestamp - start;
-
-        const shift = Math.min(0.1 * elapsed, 200);
-        paddle1.style.transform = 'translateX(${shift}px)';
-        if (shift < 200) {
-            requestAnimationFrame(drawPaddle1);
-        }
-    }
 }
 
 function drawGameBackground() {
@@ -44,17 +33,24 @@ function drawGameBackground() {
 }
 
 function game() {
-    drawGameBackground();
-
-    const canvas = document.getElementById("canvas", (event) => {
-        const keyName = event.key;
-
-        if (keyName === "ArrowUp") {
-            alert(`test`);
+    if (keys['w']) {
+        if (paddle1YOff >= 0) {
+            paddle1YOff += 1;
         }
-    });
+        console.log(paddle1YOff);
+
+    }
+    if (keys['s']) {
+        console.log("test2");
+    }
+    drawGameBackground();
+    drawPaddle1();
+    requestAnimationFrame(game);
 }
 game();
-requestAnimationFrame(drawPaddle1);
 
-console.log(eventPaddle1);
+
+
+
+
+
