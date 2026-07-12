@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
     <meta charset="utf-8" />
-    <title>Kid Named Finger</title>
+    <title>Pong JS</title>
     <style>
         body {
             position: relative;
@@ -27,6 +27,20 @@
             z-index: 2;
             
         }
+
+        #paddle2 {
+            position: absolute;
+            top: 10px;
+            left: 690px;
+            z-index: 2;
+        }
+
+        #ball {
+            position: absolute;
+            top: 10px
+            left: 10px;
+            z-index: 2;
+        }
     </style>
 </head>
 <body>
@@ -35,6 +49,7 @@
         <canvas id="gameBackground" width="700" height="700"></canvas>
         <canvas id="paddle1" width="20" height="100"></canvas>
         <canvas id="paddle2" width="20" height="100"></canvas>
+        <canvas id="ball" width="30" height="30"></canvas>
     </div>
     <script src="app.js"></script>
 </body>
