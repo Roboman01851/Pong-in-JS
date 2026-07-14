@@ -5,7 +5,7 @@
     <title>Pong JS</title>
     <style>
         body {
-            position: relative;
+            position: absolute;
             margin: 0;
             padding: 0;
 
@@ -37,7 +37,7 @@
 
         #ball {
             position: absolute;
-            top: 10px
+            top: 10px;
             left: 10px;
             z-index: 2;
         }
@@ -50,7 +50,12 @@
         <canvas id="paddle1" width="20" height="100"></canvas>
         <canvas id="paddle2" width="20" height="100"></canvas>
         <canvas id="ball" width="30" height="30"></canvas>
+        <p style="margin-top: 800px; font-size: 32px">
+        P1: Up (W)   Down  (S) 
+            ||
+        P2: Up (I)   Down  (K)
+        </p>
     </div>
-    <script src="app.js"></script>
+    <script src="app.js"></script
 </body>
 </html>

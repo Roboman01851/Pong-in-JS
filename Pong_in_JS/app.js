@@ -12,11 +12,19 @@ document.addEventListener(`keyup`, function (event) { keys[event.key] = false; }
 
 let paddle1YOff = 10;
 let paddle2YOff = 10;
+let paddleSpeed = 3;
 
-let ballX = 10;
-let ballY = 10;
+let paddle1Chord = 0;
+let paddle2Chord = 0;
 
-let ballDirection = 0
+let ballX = 350;
+let ballY = 350;
+
+let ballVelX = 1;
+let ballVelY = 0;
+
+const ballSize = ball.width;
+
 function drawPaddle1(color) {
     const ctx = paddle1.getContext("2d");
     ctx.fillStyle = color;
@@ -31,11 +39,11 @@ function drawPaddle2(color) { // Draw the left
 
 function drawBall(color) {
     const ctx = ball.getContext("2d");
+    ctx.clearRect(0, 0, ball.width, ball.height);
     ctx.fillStyle = color;
-    ctx.fillRect(0, 0, 100, 100);
+    ctx.fillRect(0, 0, ball.width, ball.height);
 }
 
-drawPaddle2("white");
 function drawGameBackground() { // Draw background and bar for splitting the field
     const background = document.getElementById("gameBackground");
     const ctx = background.getContext("2d");
@@ -48,34 +56,69 @@ function drawGameBackground() { // Draw background and bar for splitting the fie
 
 }
 
-function game() {
-    i++;
+function movePaddle() {
     if (keys['w'] && paddle1YOff > 10) { // Move left paddle up
-        paddle1YOff -= 1;
+        paddle1YOff -= paddleSpeed;
+        paddle1Chord -= paddleSpeed;
     }
     if (keys['s'] && paddle1YOff < 610) { // Move left paddle down
-        paddle1YOff += 1;
+        paddle1YOff += paddleSpeed;
+        paddle1Chord += paddleSpeed;
     }
 
     if (keys['i'] && paddle2YOff > 10) { // Move right paddle up
-        paddle2YOff -= 1;
+        paddle2YOff -= paddleSpeed;
+        paddle2Chord -= paddleSpeed;
+
     }
     if (keys['k'] && paddle2YOff < 610) { // Move right paddle down
-        paddle2YOff += 1;
+        paddle2YOff += paddleSpeed;
+        paddle2Chord += paddleSpeed;
     }
 
     paddle1.style.top = paddle1YOff + "px";
-    paddle2.style.top = paddle2YOff + "px";  
+    paddle2.style.top = paddle2YOff + "px";
+}
 
-    ball.style.top = ballY + "px";
+function moveBall() {
+    ballX += ballVelX;
+    ballY += ballVelY;
+
+    if (ballX === 665 && ballY >= paddle2Chord - 200) {
+        ballVelX = -ballVelX;
+    }
+    if (ballX === 25 && ballY >= paddle2Chord - 200) {
+        ballVelX = -ballVelX;
+    }
+
+
+    if (ballX <= 0 || ballX > 720 - ballSize) {
+        ballX = 350;
+        ballY = 350;
+    }
+    if (ballY <= 0 || ballY >= 720 - ballSize) {
+        ballVelY = -ballVelY;
+
+    }
+    
+
+    
     ball.style.left = ballX + "px";
+    ball.style.top = ballY + "px";
+    
+}
+function game() {
 
+    moveBall();
+    drawBall("blue");
+    movePaddle();
+
+    console.log("P:" + paddle2Chord);
     requestAnimationFrame(game);
 }
 drawGameBackground();
 drawPaddle1("white");
 drawPaddle2("white");
-drawBall("blue");
 game();
 
 
